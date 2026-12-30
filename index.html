@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>Loyalty Wallet</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Loyalty Wallet home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>Loyalty Wallet</span>
+        </a>
+        <span class="privacy-note">Your cards stay on this device</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">One place for your memberships</p>
+        <h1 id="page-title">Your loyalty cards,<br>always close at hand.</h1>
+        <p class="intro-copy">Keep your card numbers handy and open a pass in Apple Wallet or Google Wallet when you have one.</p>
+      </section>
+
+      <section class="workspace" aria-label="Loyalty cards">
+        <div class="cards-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Your collection</p>
+              <h2>Cards <span id="card-count" class="count">0</span></h2>
+            </div>
+            <label class="search">
+              <span class="visually-hidden">Search loyalty cards</span>
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search" type="search" placeholder="Search cards" autocomplete="off">
+            </label>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <div id="card-list" class="card-list"></div>
+          <p id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">✳</span>
+            <strong>No cards yet</strong>
+            <span>Add your first loyalty card to get started.</span>
+          </p>
+        </div>
+
+        <aside class="form-panel" aria-labelledby="form-title">
+          <p class="eyebrow">Add to your collection</p>
+          <h2 id="form-title">New loyalty card</h2>
+          <p class="form-copy">Enter your membership details. Wallet pass links are optional.</p>
+          <form id="card-form">
+            <label class="field">
+              <span>Merchant name <span aria-hidden="true">*</span></span>
+              <input name="merchant" type="text" maxlength="80" placeholder="e.g. Northstar Market" required>
+            </label>
+            <label class="field">
+              <span>Membership number <span aria-hidden="true">*</span></span>
+              <input name="number" type="text" maxlength="100" placeholder="Enter your card number" required>
+            </label>
+            <label class="field">
+              <span>Notes <span class="optional">(optional)</span></span>
+              <textarea name="notes" rows="2" maxlength="240" placeholder="Anything you'd like to remember"></textarea>
+            </label>
+            <div class="wallet-fields">
+              <p class="wallet-heading">Wallet passes <span class="optional">(optional)</span></p>
+              <label class="field">
+                <span>Apple Wallet pass URL</span>
+                <input name="appleUrl" type="url" inputmode="url" placeholder="https://…" autocomplete="url">
+              </label>
+              <label class="field">
+                <span>Google Wallet save URL</span>
+                <input name="googleUrl" type="url" inputmode="url" placeholder="https://…" autocomplete="url">
+              </label>
+              <p class="help-text">Use HTTPS links from your authorized pass issuer.</p>
+            </div>
+            <button class="primary-button" type="submit">Add loyalty card <span aria-hidden="true">↗</span></button>
+          </form>
+        </aside>
+      </section>
+      <footer>Pass availability depends on your merchant or pass issuer.</footer>
+    </main>
+  </body>
+</html>
